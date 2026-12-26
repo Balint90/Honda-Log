@@ -46,6 +46,7 @@ function App() {
         </h1>
 
         <VehicleForm
+          key={editingVehicle?.id ?? "new"}
           onSubmitVehicle={handleSaveVehicle}
           editingVehicle={editingVehicle}
         />
