@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import type { Vehicle } from "./VehicleCard";
 
 interface VehicleFormProps {
@@ -7,30 +7,13 @@ interface VehicleFormProps {
 }
 
 export default function VehicleForm({ onSubmitVehicle, editingVehicle }: VehicleFormProps) {
+    // A szülő a key propon keresztül újraépíti az űrlapot, amikor másik járművet szerkesztünk
     const [formData, setFormData] = useState({
-        brand: '',
-        model: '',
-        year: new Date().getFullYear(),
-        type: 'Autó' as 'Autó' | 'Motor' | 'Utánfutó'
+        brand: editingVehicle?.brand ?? '',
+        model: editingVehicle?.model ?? '',
+        year: editingVehicle?.year ?? new Date().getFullYear(),
+        type: editingVehicle?.type ?? ('Autó' as Vehicle['type'])
     });
-
-    useEffect(() => {
-        if (editingVehicle) {
-            setFormData({
-                brand: editingVehicle.brand,
-                model: editingVehicle.model,
-                year: editingVehicle.year,
-                type: editingVehicle.type,
-            });
-        } else {
-            setFormData({
-                brand: '',
-                model: '',
-                year: new Date().getFullYear(),
-                type: 'Autó'
-            });
-        }
-    }, [editingVehicle]);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         setFormData({
