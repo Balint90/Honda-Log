@@ -22,7 +22,7 @@ export const useVehicles = () => {
         if (isMounted) {
           setState({ status: "success", data });
         }
-      } catch (error) {
+      } catch {
         if (isMounted) {
           setState({
             status: "error",
