@@ -19,4 +19,3 @@ export const mockVehicles: Vehicle[] = [
     paintCode: "B92P Nighthawk Black Pearl",
   },
 ];
-[];
